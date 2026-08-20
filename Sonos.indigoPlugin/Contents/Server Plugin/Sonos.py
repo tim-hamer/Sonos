@@ -1038,7 +1038,11 @@ class SonosPlugin(object):
 
                 # Pull volume from coordinator (not the slave!)
                 current = int(coordinator_dev.states.get("ZP_VOLUME_MASTER", 0))
-                new_volume = min(100, current + 5)
+                try:
+                    volume_step = int(self.plugin.pluginPrefs.get("volumeStepSize", 5))
+                except Exception:
+                    volume_step = 5
+                new_volume = min(100, current + volume_step)
 
                 self.SOAPSend(zoneIP, "/MediaRenderer", "/RenderingControl", "SetVolume",
                               f"<Channel>Master</Channel><DesiredVolume>{new_volume}</DesiredVolume>")
@@ -1055,7 +1059,11 @@ class SonosPlugin(object):
                 self.safe_debug("🧪 Matched action_id == actionVolumeDown")
 
                 current = int(coordinator_dev.states.get("ZP_VOLUME_MASTER", 0))
-                new_volume = max(0, current - 5)
+                try:
+                    volume_step = int(self.plugin.pluginPrefs.get("volumeStepSize", 5))
+                except Exception:
+                    volume_step = 5
+                new_volume = max(0, current - volume_step)
 
                 self.SOAPSend(zoneIP, "/MediaRenderer", "/RenderingControl", "SetVolume",
                               f"<Channel>Master</Channel><DesiredVolume>{new_volume}</DesiredVolume>")

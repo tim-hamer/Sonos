@@ -13,7 +13,13 @@
 	    <Label>Target Sonos Subnet (CIDR format):</Label>
 	</Field>
 
-
+	<Field id="volumeStepSizeNote" type="label" fontColor="darkgray" fontSize="small" alignWithControl="false">
+		<Label>The amount to raise or lower a ZonePlayer's volume for each "Volume Up" / "Volume Down" action.</Label>
+	</Field>
+	<Field id="volumeStepSize" type="textfield" defaultValue="5"
+	    tooltip="Volume change (0-100) applied per Volume Up / Volume Down action">
+	    <Label>Volume Up/Down Step Size:</Label>
+	</Field>
 
 
         
